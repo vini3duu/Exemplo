@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ele & Ela</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1 class="title">Ele & Ela</h1>
+      <button id="darkModeToggle" class="btn toggle-btn">Modo Noturno</button>
+    </header>
+
+    <section class="carousel-section">
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="1.jpg" alt="foto 1" /></div>
+          <div class="swiper-slide"><img src="2.jpg" alt="foto 2" /></div>
+          <div class="swiper-slide"><img src="3.jpg" alt="foto 3" /></div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <section class="message-section">
+      <div id="editableMessage" class="message-block" contenteditable="true">
+        <p>My love, every day with you is the best part of my life ❤️</p>
+      </div>
+      <small class="edit-hint">Click to edit</small>
+    </section>
+
+    <section class="controls">
+      <button id="voiceBtn" class="btn">Voice Message</button>
+      <audio id="voiceAudio" src="audio/voice.mp3"></audio>
+      <button id="spotifyBtn" class="btn">Spotify Link</button>
+    </section>
+
+    <footer class="footer">
+      <p class="credits">Made with love</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      autoplay: { delay: 3000, disableOnInteraction: false },
+    });
+
+    const toggleBtn = document.getElementById("darkModeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "Modo Claro" : "Modo Noturno";
+    });
+
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceAudio = document.getElementById("voiceAudio");
+    let isPlaying = false;
+    voiceBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        voiceAudio.pause();
+        voiceBtn.textContent = "Voice Message";
+      } else {
+        voiceAudio.play();
+        voiceBtn.textContent = "Stop Audio";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    document.getElementById("spotifyBtn").addEventListener("click", () => {
+      window.open("https://open.spotify.com/track/YOUR_LINK_HERE", "_blank");
+    });
+  </script>
+</body>
+</html>
